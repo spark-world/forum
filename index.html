@@ -1,0 +1,2086 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SPARK WORLD 1.21.4 — Форум проекта</title>
+  <style>
+    :root {
+      --bg-deep: #060916;
+      --bg-mid: #0b1128;
+      --panel: #0e1633;
+      --panel-2: #131e42;
+      --panel-hover: #182654;
+      --text: #f5f7ff;
+      --muted: #9eb0d8;
+      --gold: #ffbe26;
+      --gold-bright: #ffe066;
+      --fire: #ff6a1a;
+      --cyan: #24d2ff;
+      --violet: #9b4dff;
+      --green: #2ee59d;
+      --red: #ff4d6d;
+      --border: rgba(124, 160, 255, 0.2);
+      --border-strong: rgba(255, 190, 38, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
+      background-color: var(--bg-deep);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(36, 210, 255, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 14%, rgba(155, 77, 255, 0.2), transparent 46%),
+        radial-gradient(circle at 50% 85%, rgba(255, 140, 26, 0.1), transparent 52%),
+        linear-gradient(to right, rgba(88, 166, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(88, 166, 255, 0.04) 1px, transparent 1px);
+      background-size: auto, auto, auto, 34px 34px, 34px 34px;
+      min-height: 100vh;
+      line-height: 1.45;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: var(--text);
+    }
+    .wrap {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 16px 64px;
+    }
+
+    .topbar {
+      background: linear-gradient(180deg, rgba(16, 25, 56, 0.96) 0%, rgba(9, 14, 33, 0.98) 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 24px rgba(36, 210, 255, 0.08);
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .brand-logo-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 14px;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 18px rgba(255, 190, 38, 0.32), 0 0 24px rgba(155, 77, 255, 0.25);
+      background: #090e22;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .brand-logo-fallback {
+      position: absolute;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.05rem;
+      letter-spacing: 0.04em;
+      color: var(--gold-bright);
+      background: radial-gradient(circle at 30% 25%, rgba(255, 190, 38, 0.28), rgba(155, 77, 255, 0.22) 65%, #070b1a);
+    }
+
+    .brand-logo-box.no-img .brand-logo-fallback {
+      display: flex;
+    }
+
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-name {
+      font-size: 1.25rem;
+      font-weight: 900;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, #ffffff 0%, var(--gold-bright) 55%, var(--fire) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .brand-ver {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--cyan);
+      background: rgba(36, 210, 255, 0.12);
+      border: 1px solid rgba(36, 210, 255, 0.42);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .brand-sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn:hover {
+      border-color: var(--cyan);
+      background: var(--panel-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-gold {
+      color: #150e00;
+      border-color: #ffe27a;
+      background: linear-gradient(180deg, #ffd447 0%, #f59e0b 100%);
+      box-shadow: 0 4px 16px rgba(245, 158, 11, 0.28);
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      color: #150e00;
+    }
+
+    .btn-acp {
+      border-color: rgba(155, 77, 255, 0.65);
+      background: linear-gradient(90deg, rgba(155, 77, 255, 0.24), rgba(36, 210, 255, 0.16));
+      color: #f3e8ff;
+    }
+
+    .btn-acp:hover {
+      border-color: var(--gold);
+      box-shadow: 0 0 16px rgba(155, 77, 255, 0.35);
+    }
+
+    .btn-danger {
+      border-color: rgba(255, 77, 109, 0.5);
+      background: rgba(255, 77, 109, 0.14);
+      color: #ff9eb0;
+    }
+
+    .btn-danger:hover {
+      background: rgba(255, 77, 109, 0.26);
+      border-color: var(--red);
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      border-radius: 8px;
+    }
+    .nav-bar {
+      background: rgba(11, 17, 40, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .nav-link {
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .nav-link:hover, .nav-link.active {
+      color: var(--text);
+      background: rgba(36, 210, 255, 0.12);
+      border-color: rgba(36, 210, 255, 0.35);
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .search-input {
+      background: #070b1a;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 6px 11px;
+      font-size: 0.86rem;
+      width: 210px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .notice-banner {
+      background: linear-gradient(90deg, rgba(255, 190, 38, 0.12), rgba(155, 77, 255, 0.12), rgba(36, 210, 255, 0.1));
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 0.88rem;
+      color: #fff3c4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .breadcrumbs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .breadcrumbs button {
+      background: none;
+      border: none;
+      color: var(--cyan);
+      cursor: pointer;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+
+    .breadcrumbs button:hover {
+      text-decoration: underline;
+    }
+
+    .category-block {
+      background: rgba(13, 20, 46, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      margin-bottom: 16px;
+      overflow: hidden;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .category-header {
+      background: linear-gradient(90deg, rgba(255, 190, 38, 0.16), rgba(155, 77, 255, 0.14), rgba(16, 25, 58, 0.95));
+      border-bottom: 1px solid var(--border);
+      padding: 11px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .category-title {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      letter-spacing: 0.02em;
+    }
+    .category-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    .node-row {
+      display: grid;
+      grid-template-columns: 48px 1fr 120px 240px;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border-bottom: 1px solid rgba(124, 160, 255, 0.11);
+      transition: background 0.14s ease;
+    }
+
+    .node-row:last-child {
+      border-bottom: none;
+    }
+
+    .node-row:hover {
+      background: rgba(24, 38, 84, 0.55);
+    }
+
+    .node-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(36, 210, 255, 0.16), rgba(155, 77, 255, 0.18));
+      border: 1px solid rgba(36, 210, 255, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      color: var(--gold-bright);
+    }
+
+    .node-title {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    .node-title:hover {
+      color: var(--gold-bright);
+    }
+
+    .node-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .subnodes-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 7px;
+    }
+
+    .subnode-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--cyan);
+      background: rgba(36, 210, 255, 0.08);
+      border: 1px solid rgba(36, 210, 255, 0.25);
+      border-radius: 7px;
+      padding: 2px 8px;
+      cursor: pointer;
+    }
+
+    .subnode-chip:hover {
+      background: rgba(36, 210, 255, 0.18);
+      border-color: var(--cyan);
+    }
+
+    .node-stats {
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .node-stats strong {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .node-last {
+      font-size: 0.79rem;
+      color: var(--muted);
+      border-left: 1px solid rgba(124, 160, 255, 0.12);
+      padding-left: 12px;
+    }
+
+    .prefix-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      margin-right: 6px;
+      vertical-align: middle;
+      letter-spacing: 0.02em;
+    }
+    .panel {
+      background: rgba(13, 20, 46, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(124, 160, 255, 0.14);
+    }
+
+    .panel-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .thread-row {
+      display: grid;
+      grid-template-columns: 1fr 120px 190px;
+      gap: 12px;
+      align-items: center;
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(124, 160, 255, 0.11);
+      transition: background 0.14s ease;
+    }
+
+    .thread-row:last-child { border-bottom: none; }
+    .thread-row:hover { background: rgba(24, 38, 84, 0.52); }
+
+    .thread-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .thread-title:hover { color: var(--cyan); }
+
+    .thread-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .pin-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--gold-bright);
+      background: rgba(255, 190, 38, 0.14);
+      border: 1px solid rgba(255, 190, 38, 0.4);
+      border-radius: 5px;
+      padding: 1px 6px;
+      margin-right: 6px;
+    }
+
+    .lock-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #ff9eb0;
+      background: rgba(255, 77, 109, 0.14);
+      border: 1px solid rgba(255, 77, 109, 0.35);
+      border-radius: 5px;
+      padding: 1px 6px;
+      margin-left: 6px;
+    }
+
+    .post-card {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 16px;
+      background: rgba(10, 16, 38, 0.95);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .post-author {
+      background: rgba(16, 25, 56, 0.85);
+      border: 1px solid rgba(124, 160, 255, 0.14);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .author-nick {
+      font-size: 1rem;
+      font-weight: 900;
+      margin-top: 8px;
+      word-break: break-word;
+    }
+
+    .role-pill {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-top: 6px;
+    }
+
+    .post-body {
+      white-space: pre-wrap;
+      word-break: break-word;
+      font-size: 0.94rem;
+      color: #eef2ff;
+      min-height: 70px;
+    }
+
+    .post-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(124, 160, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .profile-banner {
+      height: 150px;
+      border-radius: 14px;
+      background: linear-gradient(120deg, #1b2a6b 0%, #5b21b6 55%, #b45309 100%);
+      background-size: cover;
+      background-position: center;
+      border: 1px solid var(--border);
+      position: relative;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+
+    .profile-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 20%, rgba(6, 9, 22, 0.85) 100%);
+      display: flex;
+      align-items: flex-end;
+      padding: 14px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 10px;
+    }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .field input, .field select, .field textarea {
+      background: #070b1a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--cyan);
+    }
+
+    .field textarea {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .acp-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid rgba(124, 160, 255, 0.12);
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    th {
+      color: var(--gold-bright);
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 14, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: #0d1532;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+    .empty-state {
+      text-align: center;
+      padding: 28px 14px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 860px) {
+      .node-row {
+        grid-template-columns: 42px 1fr;
+      }
+      .node-stats, .node-last {
+        grid-column: 2;
+        text-align: left;
+        border-left: none;
+        padding-left: 0;
+      }
+      .thread-row {
+        grid-template-columns: 1fr;
+      }
+      .post-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand" onclick="goHome()">
+        <div class="brand-logo-box" id="brandLogoBox">
+          <img id="brandLogoImg" src="logo.png" alt="SPARK WORLD" onerror="this.parentElement.classList.add('no-img')" />
+          <div class="brand-logo-fallback">SW</div>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <span class="brand-name">SPARK WORLD</span>
+            <span class="brand-ver">1.21.4</span>
+          </div>
+          <div class="brand-sub">Официальный форум игрового сообщества</div>
+        </div>
+      </div>
+
+      <div class="header-actions" id="headerActions"></div>
+    </header>
+
+    <nav class="nav-bar">
+      <div class="nav-links">
+        <button class="nav-link active" id="navForum" onclick="goHome()">Форум</button>
+        <button class="nav-link" id="navMembers" onclick="openMembers()">Участники</button>
+        <button class="nav-link" id="navAcp" style="display:none" onclick="openAcpModal()">Админ-панель (ACP)</button>
+      </div>
+      <div class="search-box">
+        <input class="search-input" id="searchInput" type="text" placeholder="Поиск по темам..." onkeydown="if(event.key==='Enter') runSearch()" />
+        <button class="btn btn-sm" onclick="runSearch()">Найти</button>
+      </div>
+    </nav>
+
+    <div class="notice-banner" id="noticeBanner" style="display:none">
+      <span id="noticeText"></span>
+    </div>
+
+    <div class="breadcrumbs" id="breadcrumbs"></div>
+    <main id="app"></main>
+  </div>
+
+  <div class="modal-backdrop" id="authModal" onclick="if(event.target===this) closeAuthModal()">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <h3 id="authModalTitle" style="color:var(--gold-bright);">Вход в аккаунт</h3>
+        <button class="btn btn-sm" onclick="closeAuthModal()">✕</button>
+      </div>
+      <div style="display:flex;gap:8px;margin-bottom:14px;">
+        <button class="btn btn-sm" id="tabLoginBtn" onclick="switchAuthTab('login')">Вход</button>
+        <button class="btn btn-sm" id="tabRegBtn" onclick="switchAuthTab('register')">Регистрация</button>
+      </div>
+
+      <div id="loginForm">
+        <div class="field">
+          <label>Никнейм</label>
+          <input id="loginNick" type="text" placeholder="Например: admin1" />
+        </div>
+        <div class="field">
+          <label>Пароль</label>
+          <input id="loginPass" type="password" placeholder="Введите пароль" />
+        </div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="submitLogin()">Войти</button>
+      </div>
+      <div id="registerForm" style="display:none">
+        <div class="field">
+          <label>Никнейм</label>
+          <input id="regNick" type="text" placeholder="Придумайте никнейм" />
+        </div>
+        <div class="field">
+          <label>Пароль</label>
+          <input id="regPass" type="password" placeholder="Придумайте пароль" />
+        </div>
+        <div class="field">
+          <label>Код персонала (необязательно)</label>
+          <input id="regCode" type="password" placeholder="Для роли OWNER / CO OWNER / STAFF" />
+        </div>
+        <div class="field" id="regStaffRoleBox" style="display:none">
+          <label>Выберите краску персонала</label>
+          <select id="regStaffRole">
+            <option value="OWNER">OWNER</option>
+            <option value="CO OWNER">CO OWNER</option>
+            <option value="STAFF">STAFF</option>
+          </select>
+        </div>
+        <button class="btn btn-gold" style="width:100%;justify-content:center;" onclick="submitRegister()">Создать аккаунт</button>
+      </div>
+      <div id="authMsg" style="margin-top:10px;font-size:0.84rem;color:#ff9eb0;"></div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="acpCodeModal" onclick="if(event.target===this) closeAcpModal()">
+    <div class="modal-card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <h3 style="color:var(--gold-bright);">Доступ в Админ-панель (ACP)</h3>
+        <button class="btn btn-sm" onclick="closeAcpModal()">✕</button>
+      </div>
+      <p style="font-size:0.85rem;color:var(--muted);margin-bottom:12px;">
+        Вход разрешён только для красок <b>OWNER</b>, <b>CO OWNER</b> и <b>STAFF</b> по коду доступа.
+      </p>
+      <div class="field">
+        <label>Код доступа ACP</label>
+        <input id="acpSecretInput" type="password" placeholder="Введите код доступа" onkeydown="if(event.key==='Enter') verifyAcpCode()" />
+      </div>
+      <button class="btn btn-acp" style="width:100%;justify-content:center;" onclick="verifyAcpCode()">Открыть ACP</button>
+      <div id="acpCodeMsg" style="margin-top:10px;font-size:0.84rem;color:#ff9eb0;"></div>
+    </div>
+  </div>
+  <script>
+    const STORAGE_KEY = 'sw_forum_v1214_state_v1';
+    const ACP_UNLOCK_KEY = 'sw_forum_v1214_acp_unlocked';
+
+    const ROLES = {
+      'OWNER': {
+        label: 'OWNER',
+        color: '#ffe066',
+        bg: 'rgba(255, 190, 38, 0.18)',
+        border: 'rgba(255, 224, 102, 0.65)',
+        canAcp: true,
+        canModerate: true
+      },
+      'CO OWNER': {
+        label: 'CO OWNER',
+        color: '#ff9e44',
+        bg: 'rgba(255, 106, 26, 0.18)',
+        border: 'rgba(255, 158, 68, 0.6)',
+        canAcp: true,
+        canModerate: true
+      },
+      'DEVELOPER TEAM': {
+        label: 'DEVELOPER TEAM',
+        color: '#38bdf8',
+        bg: 'rgba(56, 189, 248, 0.16)',
+        border: 'rgba(56, 189, 248, 0.55)',
+        canAcp: false,
+        canModerate: false
+      },
+      'ADMINS TEAM': {
+        label: 'ADMINS TEAM',
+        color: '#c084fc',
+        bg: 'rgba(192, 132, 252, 0.16)',
+        border: 'rgba(192, 132, 252, 0.55)',
+        canAcp: false,
+        canModerate: true
+      },
+      'MODERATOR': {
+        label: 'MODERATOR',
+        color: '#34d399',
+        bg: 'rgba(52, 211, 153, 0.16)',
+        border: 'rgba(52, 211, 153, 0.55)',
+        canAcp: false,
+        canModerate: true
+      },
+      'STAFF': {
+        label: 'STAFF',
+        color: '#f472b6',
+        bg: 'rgba(244, 114, 182, 0.18)',
+        border: 'rgba(244, 114, 182, 0.6)',
+        canAcp: true,
+        canModerate: true
+      }
+    };
+
+    const PREFIXES = {
+      'Ожидание': { bg: 'rgba(148, 163, 184, 0.2)', color: '#cbd5e1', border: 'rgba(148, 163, 184, 0.45)' },
+      'На рассмотрении': { bg: 'rgba(56, 189, 248, 0.18)', color: '#7dd3fc', border: 'rgba(56, 189, 248, 0.45)' },
+      'Одобрено': { bg: 'rgba(46, 229, 157, 0.18)', color: '#6ee7b7', border: 'rgba(46, 229, 157, 0.45)' },
+      'Отказано': { bg: 'rgba(255, 77, 109, 0.2)', color: '#fda4af', border: 'rgba(255, 77, 109, 0.48)' },
+      'Важно': { bg: 'rgba(255, 190, 38, 0.22)', color: '#fde047', border: 'rgba(255, 190, 38, 0.55)' },
+      'Интересно': { bg: 'rgba(155, 77, 255, 0.22)', color: '#d8b4fe', border: 'rgba(155, 77, 255, 0.52)' },
+      'Проверено контролем качества': { bg: 'rgba(36, 210, 255, 0.2)', color: '#67e8f9', border: 'rgba(36, 210, 255, 0.52)' }
+    };
+    function defaultState() {
+      return {
+        notice: 'Добро пожаловать на форум SPARK WORLD 1.21.4! Следите за новостями сервера, подавайте заявки и общайтесь с игроками.',
+        currentUserId: null,
+        view: {
+          mode: 'home',
+          nodeId: null,
+          threadId: null,
+          userId: null,
+          searchQuery: '',
+          acpTab: 'structure'
+        },
+        users: [
+          {
+            id: 'u_admin1',
+            nick: 'admin1',
+            pass: 'qwerty52',
+            role: 'OWNER',
+            bio: 'Основатель и владелец проекта SPARK WORLD 1.21.4.',
+            coverUrl: '',
+            bannedForum: false,
+            bannedChat: false,
+            createdAt: '2026-01-10'
+          }
+        ],
+        categories: [
+          { id: 'cat_main', title: 'Главный раздел проекта', subtitle: 'Новости, правила и общая информация' },
+          { id: 'cat_game', title: 'Игровой процесс и заявки', subtitle: 'Обсуждения, помощь, жалобы и набор' }
+        ],
+        nodes: [
+          {
+            id: 'node_news',
+            categoryId: 'cat_main',
+            parentId: null,
+            title: 'Новости и объявления',
+            description: 'Официальные анонсы обновлений, вайпов и событий на версии 1.21.4.',
+            icon: '📢'
+          },
+          {
+            id: 'node_rules',
+            categoryId: 'cat_main',
+            parentId: null,
+            title: 'Правила и информация',
+            description: 'Свод правил сервера и форума, FAQ и механики SPARK WORLD.',
+            icon: '📜'
+          },
+          {
+            id: 'node_sub_changelogs',
+            categoryId: 'cat_main',
+            parentId: 'node_news',
+            title: 'Список изменений (Changelogs)',
+            description: 'Патчноуты фиксов и нововведений версии 1.21.4.',
+            icon: '🛠️'
+          },
+          {
+            id: 'node_discuss',
+            categoryId: 'cat_game',
+            parentId: null,
+            title: 'Общение и гайды',
+            description: 'Обсуждение жизни сервера, кланов, построек и полезных механик.',
+            icon: '💬'
+          },
+          {
+            id: 'node_apps',
+            categoryId: 'cat_game',
+            parentId: null,
+            title: 'Заявки и обращения',
+            description: 'Заявки в команду, обжалования и предложения по улучшению.',
+            icon: '📝'
+          }
+        ],
+        threads: [
+          {
+            id: 't_welcome',
+            nodeId: 'node_news',
+            title: 'Открытие форума и старт сезона SPARK WORLD 1.21.4',
+            prefix: 'Важно',
+            authorId: 'u_admin1',
+            pinned: true,
+            locked: false,
+            createdAt: '2026-02-01 12:00',
+            posts: [
+              {
+                id: 'p_1',
+                authorId: 'u_admin1',
+                createdAt: '2026-02-01 12:00',
+                text: 'Приветствуем игроков на официальном форуме SPARK WORLD 1.21.4! Здесь публикуются важные новости, обновляются правила и рассматриваются заявки.'
+              }
+            ]
+          },
+          {
+            id: 't_rules',
+            nodeId: 'node_rules',
+            title: 'Основные правила сервера и общения на форуме',
+            prefix: 'Проверено контролем качества',
+            authorId: 'u_admin1',
+            pinned: true,
+            locked: false,
+            createdAt: '2026-02-01 12:15',
+            posts: [
+              {
+                id: 'p_2',
+                authorId: 'u_admin1',
+                createdAt: '2026-02-01 12:15',
+                text: '1. Уважайте участников сообщества и администрацию.\n2. Запрещены читы, дюпы, спам и реклама сторонних проектов.\n3. Оформляйте заявки и обращения по существу.'
+              }
+            ]
+          }
+        ]
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        return {
+          ...base,
+          ...parsed,
+          view: { ...base.view, ...(parsed.view || {}) },
+          users: Array.isArray(parsed.users) && parsed.users.length ? parsed.users : base.users,
+          categories: Array.isArray(parsed.categories) && parsed.categories.length ? parsed.categories : base.categories,
+          nodes: Array.isArray(parsed.nodes) && parsed.nodes.length ? parsed.nodes : base.nodes,
+          threads: Array.isArray(parsed.threads) ? parsed.threads : base.threads
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+    function getCurrentUser() {
+      if (!state.currentUserId) return null;
+      return state.users.find(u => u.id === state.currentUserId) || null;
+    }
+
+    function getUserById(id) {
+      return state.users.find(u => u.id === id) || null;
+    }
+
+    function getRoleMeta(roleName) {
+      if (!roleName || !ROLES[roleName]) return null;
+      return ROLES[roleName];
+    }
+
+    function canAccessAcp(user) {
+      if (!user || user.bannedForum) return false;
+      const meta = getRoleMeta(user.role);
+      return Boolean(meta && meta.canAcp);
+    }
+
+    function canModerate(user) {
+      if (!user || user.bannedForum) return false;
+      const meta = getRoleMeta(user.role);
+      return Boolean(meta && meta.canModerate);
+    }
+
+    function isAcpUnlocked() {
+      const user = getCurrentUser();
+      if (!canAccessAcp(user)) return false;
+      return sessionStorage.getItem(ACP_UNLOCK_KEY) === '1';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function renderRoleBadge(roleName) {
+      const meta = getRoleMeta(roleName);
+      if (!meta) return '';
+      return `<span class="role-pill" style="color:${meta.color};background:${meta.bg};border:1px solid ${meta.border};">${escapeHtml(meta.label)}</span>`;
+    }
+
+    function renderPrefixBadge(prefixName) {
+      if (!prefixName || !PREFIXES[prefixName]) return '';
+      const p = PREFIXES[prefixName];
+      return `<span class="prefix-badge" style="background:${p.bg};color:${p.color};border:1px solid ${p.border};">${escapeHtml(prefixName)}</span>`;
+    }
+
+    function renderHeaderActions() {
+      const user = getCurrentUser();
+      const box = document.getElementById('headerActions');
+      const navAcp = document.getElementById('navAcp');
+
+      if (canAccessAcp(user)) {
+        navAcp.style.display = '';
+      } else {
+        navAcp.style.display = 'none';
+        sessionStorage.removeItem(ACP_UNLOCK_KEY);
+      }
+
+      if (!user) {
+        box.innerHTML = `
+          <button class="btn btn-sm" onclick="openAuthModal('login')">Вход</button>
+          <button class="btn btn-gold btn-sm" onclick="openAuthModal('register')">Регистрация</button>
+        `;
+        return;
+      }
+
+      box.innerHTML = `
+        <button class="btn btn-sm" onclick="openProfile('${user.id}')">Профиль: ${escapeHtml(user.nick)}</button>
+        ${canAccessAcp(user) ? `<button class="btn btn-acp btn-sm" onclick="openAcpModal()">ACP</button>` : ''}
+        <button class="btn btn-danger btn-sm" onclick="logout()">Выход</button>
+      `;
+    }
+    function renderNotice() {
+      const banner = document.getElementById('noticeBanner');
+      const textEl = document.getElementById('noticeText');
+      if (state.notice && state.notice.trim()) {
+        banner.style.display = 'flex';
+        textEl.textContent = state.notice;
+      } else {
+        banner.style.display = 'none';
+      }
+    }
+
+    function setActiveNav(mode) {
+      document.querySelectorAll('.nav-link').forEach(el => el.classList.remove('active'));
+      if (mode === 'members') document.getElementById('navMembers').classList.add('active');
+      else if (mode === 'acp') document.getElementById('navAcp').classList.add('active');
+      else document.getElementById('navForum').classList.add('active');
+    }
+
+    function renderBreadcrumbs() {
+      const bc = document.getElementById('breadcrumbs');
+      const items = [`<button onclick="goHome()">Главная</button>`];
+
+      if (state.view.mode === 'node' && state.view.nodeId) {
+        const n = state.nodes.find(x => x.id === state.view.nodeId);
+        if (n) {
+          if (n.parentId) {
+            const p = state.nodes.find(x => x.id === n.parentId);
+            if (p) items.push(`<span>/</span><button onclick="openNode('${p.id}')">${escapeHtml(p.title)}</button>`);
+          }
+          items.push(`<span>/</span><span>${escapeHtml(n.title)}</span>`);
+        }
+      } else if (state.view.mode === 'thread' && state.view.threadId) {
+        const t = state.threads.find(x => x.id === state.view.threadId);
+        if (t) {
+          const n = state.nodes.find(x => x.id === t.nodeId);
+          if (n) items.push(`<span>/</span><button onclick="openNode('${n.id}')">${escapeHtml(n.title)}</button>`);
+          items.push(`<span>/</span><span>${escapeHtml(t.title)}</span>`);
+        }
+      } else if (state.view.mode === 'profile') {
+        items.push(`<span>/</span><span>Профиль участника</span>`);
+      } else if (state.view.mode === 'members') {
+        items.push(`<span>/</span><span>Участники</span>`);
+      } else if (state.view.mode === 'search') {
+        items.push(`<span>/</span><span>Поиск</span>`);
+      } else if (state.view.mode === 'acp') {
+        items.push(`<span>/</span><span>Админ-панель (ACP)</span>`);
+      }
+
+      bc.innerHTML = items.join(' ');
+    }
+
+    function openAuthModal(tab = 'login') {
+      document.getElementById('authModal').classList.add('open');
+      document.getElementById('authMsg').textContent = '';
+      switchAuthTab(tab);
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.remove('open');
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('loginForm').style.display = isLogin ? '' : 'none';
+      document.getElementById('registerForm').style.display = isLogin ? 'none' : '';
+      document.getElementById('authModalTitle').textContent = isLogin ? 'Вход в аккаунт' : 'Регистрация аккаунта';
+      document.getElementById('tabLoginBtn').classList.toggle('btn-gold', isLogin);
+      document.getElementById('tabRegBtn').classList.toggle('btn-gold', !isLogin);
+      document.getElementById('authMsg').textContent = '';
+    }
+
+    function openAcpModal() {
+      const user = getCurrentUser();
+      if (!canAccessAcp(user)) {
+        alert('Доступ в ACP разрешён только ролям OWNER, CO OWNER и STAFF.');
+        return;
+      }
+      if (isAcpUnlocked()) {
+        state.view.mode = 'acp';
+        render();
+        return;
+      }
+      document.getElementById('acpSecretInput').value = '';
+      document.getElementById('acpCodeMsg').textContent = '';
+      document.getElementById('acpCodeModal').classList.add('open');
+    }
+
+    function closeAcpModal() {
+      document.getElementById('acpCodeModal').classList.remove('open');
+    }
+
+    function verifyAcpCode() {
+      const user = getCurrentUser();
+      if (!canAccessAcp(user)) return;
+      const code = document.getElementById('acpSecretInput').value.trim();
+      if (code === 'SW2026') {
+        sessionStorage.setItem(ACP_UNLOCK_KEY, '1');
+        closeAcpModal();
+        state.view.mode = 'acp';
+        render();
+      } else {
+        document.getElementById('acpCodeMsg').textContent = 'Неверный код доступа ACP.';
+      }
+    }
+    document.getElementById('regCode').addEventListener('input', function() {
+      const code = this.value.trim();
+      document.getElementById('regStaffRoleBox').style.display = code === 'SW2026' ? '' : 'none';
+    });
+
+    function submitLogin() {
+      const nick = document.getElementById('loginNick').value.trim();
+      const pass = document.getElementById('loginPass').value;
+      const msgEl = document.getElementById('authMsg');
+
+      const user = state.users.find(u => u.nick.toLowerCase() === nick.toLowerCase() && u.pass === pass);
+      if (!user) {
+        msgEl.textContent = 'Неверный никнейм или пароль.';
+        return;
+      }
+
+      state.currentUserId = user.id;
+      saveState();
+      closeAuthModal();
+      render();
+    }
+
+    function submitRegister() {
+      const nick = document.getElementById('regNick').value.trim();
+      const pass = document.getElementById('regPass').value;
+      const code = document.getElementById('regCode').value.trim();
+      const msgEl = document.getElementById('authMsg');
+
+      if (nick.length < 2 || nick.length > 24) {
+        msgEl.textContent = 'Никнейм должен содержать от 2 до 24 символов.';
+        return;
+      }
+      if (pass.length < 4) {
+        msgEl.textContent = 'Пароль должен быть не короче 4 символов.';
+        return;
+      }
+      if (state.users.some(u => u.nick.toLowerCase() === nick.toLowerCase())) {
+        msgEl.textContent = 'Такой никнейм уже занят.';
+        return;
+      }
+
+      let assignedRole = null;
+      if (code) {
+        if (code !== 'SW2026') {
+          msgEl.textContent = 'Неверный код персонала.';
+          return;
+        }
+        assignedRole = document.getElementById('regStaffRole').value || 'STAFF';
+      }
+
+      const newUser = {
+        id: 'u_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        nick,
+        pass,
+        role: assignedRole,
+        bio: '',
+        coverUrl: '',
+        bannedForum: false,
+        bannedChat: false,
+        createdAt: new Date().toISOString().slice(0, 10)
+      };
+
+      state.users.push(newUser);
+      state.currentUserId = newUser.id;
+      saveState();
+      closeAuthModal();
+      render();
+    }
+
+    function logout() {
+      state.currentUserId = null;
+      sessionStorage.removeItem(ACP_UNLOCK_KEY);
+      if (state.view.mode === 'acp') state.view.mode = 'home';
+      saveState();
+      render();
+    }
+
+    function goHome() {
+      state.view = { mode: 'home', nodeId: null, threadId: null, userId: null, searchQuery: '', acpTab: state.view.acpTab || 'structure' };
+      render();
+    }
+
+    function openNode(nodeId) {
+      state.view = { ...state.view, mode: 'node', nodeId, threadId: null };
+      render();
+    }
+
+    function openThread(threadId) {
+      state.view = { ...state.view, mode: 'thread', threadId };
+      render();
+    }
+
+    function openProfile(userId) {
+      state.view = { ...state.view, mode: 'profile', userId };
+      render();
+    }
+
+    function openMembers() {
+      state.view = { ...state.view, mode: 'members' };
+      render();
+    }
+
+    function runSearch() {
+      const q = document.getElementById('searchInput').value.trim();
+      state.view = { ...state.view, mode: 'search', searchQuery: q };
+      render();
+    }
+    function getNodeStats(nodeId) {
+      const childIds = state.nodes.filter(n => n.parentId === nodeId).map(n => n.id);
+      const relevantIds = [nodeId, ...childIds];
+      const nodeThreads = state.threads.filter(t => relevantIds.includes(t.nodeId));
+      let postsCount = 0;
+      let lastPost = null;
+
+      nodeThreads.forEach(t => {
+        (t.posts || []).forEach(p => {
+          postsCount += 1;
+          if (!lastPost || p.createdAt > lastPost.createdAt) {
+            lastPost = { ...p, threadTitle: t.title, threadId: t.id };
+          }
+        });
+      });
+
+      return { threadsCount: nodeThreads.length, postsCount, lastPost };
+    }
+
+    function renderHome(app) {
+      let html = '';
+      state.categories.forEach(cat => {
+        const topNodes = state.nodes.filter(n => n.categoryId === cat.id && !n.parentId);
+        html += `
+          <section class="category-block">
+            <div class="category-header">
+              <div>
+                <div class="category-title">${escapeHtml(cat.title)}</div>
+                <div class="category-sub">${escapeHtml(cat.subtitle || '')}</div>
+              </div>
+            </div>
+        `;
+
+        if (!topNodes.length) {
+          html += `<div class="empty-state">В этой категории пока нет разделов.</div>`;
+        } else {
+          topNodes.forEach(node => {
+            const subNodes = state.nodes.filter(n => n.parentId === node.id);
+            const stats = getNodeStats(node.id);
+            const lastAuthor = stats.lastPost ? getUserById(stats.lastPost.authorId) : null;
+
+            html += `
+              <div class="node-row">
+                <div class="node-icon">${escapeHtml(node.icon || '🌌')}</div>
+                <div>
+                  <span class="node-title" onclick="openNode('${node.id}')">${escapeHtml(node.title)}</span>
+                  <div class="node-desc">${escapeHtml(node.description || '')}</div>
+                  ${subNodes.length ? `
+                    <div class="subnodes-box">
+                      ${subNodes.map(sn => `<span class="subnode-chip" onclick="openNode('${sn.id}')">↳ ${escapeHtml(sn.title)}</span>`).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+                <div class="node-stats">
+                  <strong>${stats.threadsCount}</strong>
+                  <span>тем / ${stats.postsCount} отв.</span>
+                </div>
+                <div class="node-last">
+                  ${stats.lastPost ? `
+                    <div style="cursor:pointer;color:var(--text);font-weight:700;" onclick="openThread('${stats.lastPost.threadId}')">${escapeHtml(stats.lastPost.threadTitle)}</div>
+                    <div>от ${escapeHtml(lastAuthor ? lastAuthor.nick : 'Участник')} • ${escapeHtml(stats.lastPost.createdAt)}</div>
+                  ` : `<span>Сообщений пока нет</span>`}
+                </div>
+              </div>
+            `;
+          });
+        }
+
+        html += `</section>`;
+      });
+
+      app.innerHTML = html;
+    }
+
+    function renderNodeView(app) {
+      const node = state.nodes.find(n => n.id === state.view.nodeId);
+      if (!node) {
+        app.innerHTML = `<div class="panel"><div class="empty-state">Раздел не найден.</div></div>`;
+        return;
+      }
+
+      const user = getCurrentUser();
+      const subNodes = state.nodes.filter(n => n.parentId === node.id);
+      const threads = state.threads
+        .filter(t => t.nodeId === node.id)
+        .sort((a, b) => {
+          if (Boolean(a.pinned) !== Boolean(b.pinned)) return a.pinned ? -1 : 1;
+          return b.id.localeCompare(a.id);
+        });
+
+      let html = `
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div class="panel-title">${escapeHtml(node.icon || '🌌')} ${escapeHtml(node.title)}</div>
+              <div style="font-size:0.84rem;color:var(--muted);margin-top:3px;">${escapeHtml(node.description || '')}</div>
+            </div>
+            ${user && !user.bannedForum ? `<button class="btn btn-gold btn-sm" onclick="toggleCreateThreadForm()">+ Создать тему</button>` : ''}
+          </div>
+
+          <div id="createThreadBox" style="display:none;margin-bottom:16px;padding:14px;border-radius:12px;background:rgba(8,13,32,0.9);border:1px solid var(--border);">
+            <h4 style="color:var(--gold-bright);margin-bottom:10px;">Новая тема в разделе «${escapeHtml(node.title)}»</h4>
+            <div class="form-grid">
+              <div class="field">
+                <label>Префикс темы</label>
+                <select id="newThreadPrefix">
+                  <option value="">Без префикса</option>
+                  ${Object.keys(PREFIXES).map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field">
+                <label>Заголовок темы</label>
+                <input id="newThreadTitle" type="text" placeholder="Введите заголовок темы" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Сообщение</label>
+              <textarea id="newThreadText" placeholder="Напишите текст первого сообщения..."></textarea>
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="createThread('${node.id}')">Опубликовать тему</button>
+          </div>
+      `;
+
+      if (subNodes.length) {
+        html += `<div class="subnodes-box" style="margin-bottom:14px;">`;
+        subNodes.forEach(sn => {
+          html += `<span class="subnode-chip" onclick="openNode('${sn.id}')">↳ ${escapeHtml(sn.title)}</span>`;
+        });
+        html += `</div>`;
+      }
+
+      if (!threads.length) {
+        html += `<div class="empty-state">В этом разделе пока нет тем.</div>`;
+      } else {
+        threads.forEach(t => {
+          const author = getUserById(t.authorId);
+          const repliesCount = Math.max(0, (t.posts || []).length - 1);
+          const lastP = (t.posts || [])[t.posts.length - 1];
+          const lastAuthor = lastP ? getUserById(lastP.authorId) : null;
+
+          html += `
+            <div class="thread-row">
+              <div>
+                ${t.pinned ? `<span class="pin-tag">ЗАКРЕПЛЕНО</span>` : ''}
+                ${renderPrefixBadge(t.prefix)}
+                <span class="thread-title" onclick="openThread('${t.id}')">${escapeHtml(t.title)}</span>
+                ${t.locked ? `<span class="lock-tag">ЗАКРЫТА</span>` : ''}
+                <div class="thread-meta">Автор: ${escapeHtml(author ? author.nick : 'Участник')} • ${escapeHtml(t.createdAt)}</div>
+              </div>
+              <div class="node-stats">
+                <strong>${repliesCount}</strong>
+                <span>ответов</span>
+              </div>
+              <div class="node-last">
+                ${lastP ? `
+                  <div>Последний: <b>${escapeHtml(lastAuthor ? lastAuthor.nick : 'Участник')}</b></div>
+                  <div>${escapeHtml(lastP.createdAt)}</div>
+                ` : ''}
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      html += `</div>`;
+      app.innerHTML = html;
+    }
+    function toggleCreateThreadForm() {
+      const box = document.getElementById('createThreadBox');
+      if (box) box.style.display = box.style.display === 'none' ? '' : 'none';
+    }
+
+    function createThread(nodeId) {
+      const user = getCurrentUser();
+      if (!user || user.bannedForum) return;
+
+      const prefix = document.getElementById('newThreadPrefix').value;
+      const title = document.getElementById('newThreadTitle').value.trim();
+      const text = document.getElementById('newThreadText').value.trim();
+
+      if (!title || !text) {
+        alert('Заполните заголовок и текст сообщения.');
+        return;
+      }
+
+      const now = new Date().toISOString().replace('T', ' ').slice(0, 16);
+      const threadId = 't_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+      const postId = 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6);
+
+      state.threads.push({
+        id: threadId,
+        nodeId,
+        title,
+        prefix,
+        authorId: user.id,
+        pinned: false,
+        locked: false,
+        createdAt: now,
+        posts: [
+          {
+            id: postId,
+            authorId: user.id,
+            createdAt: now,
+            text
+          }
+        ]
+      });
+
+      saveState();
+      openThread(threadId);
+    }
+
+    function renderThreadView(app) {
+      const thread = state.threads.find(t => t.id === state.view.threadId);
+      if (!thread) {
+        app.innerHTML = `<div class="panel"><div class="empty-state">Тема не найдена.</div></div>`;
+        return;
+      }
+
+      const user = getCurrentUser();
+      const mod = canModerate(user);
+
+      let html = `
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <div>
+                ${thread.pinned ? `<span class="pin-tag">ЗАКРЕПЛЕНО</span>` : ''}
+                ${renderPrefixBadge(thread.prefix)}
+                <span class="panel-title">${escapeHtml(thread.title)}</span>
+                ${thread.locked ? `<span class="lock-tag">ЗАКРЫТА</span>` : ''}
+              </div>
+              <div style="font-size:0.8rem;color:var(--muted);margin-top:4px;">Создана: ${escapeHtml(thread.createdAt)}</div>
+            </div>
+
+            ${mod ? `
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <select id="modPrefixSelect" style="background:#070b1a;border:1px solid var(--border);border-radius:8px;padding:5px 8px;font-size:0.82rem;">
+                  <option value="">Без префикса</option>
+                  ${Object.keys(PREFIXES).map(p => `<option value="${escapeHtml(p)}" ${thread.prefix === p ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('')}
+                </select>
+                <button class="btn btn-sm" onclick="setThreadPrefix('${thread.id}')">Префикс</button>
+                <button class="btn btn-sm" onclick="togglePinThread('${thread.id}')">${thread.pinned ? 'Открепить' : 'Закрепить'}</button>
+                <button class="btn btn-sm" onclick="toggleLockThread('${thread.id}')">${thread.locked ? 'Открыть' : 'Закрыть'}</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteThread('${thread.id}')">Удалить тему</button>
+              </div>
+            ` : ''}
+          </div>
+      `;
+
+      (thread.posts || []).forEach((post, index) => {
+        const author = getUserById(post.authorId);
+        const roleMeta = author ? getRoleMeta(author.role) : null;
+        const nickColor = roleMeta ? roleMeta.color : 'var(--text)';
+        const canDelPost = mod || (user && user.id === post.authorId && index > 0);
+
+        html += `
+          <div class="post-card">
+            <div class="post-author">
+              <div style="font-size:1.8rem;">✦</div>
+              <div class="author-nick" style="color:${nickColor};cursor:pointer;" onclick="author && openProfile('${author.id}')">${escapeHtml(author ? author.nick : 'Участник')}</div>
+              ${author ? renderRoleBadge(author.role) : ''}
+              <div style="font-size:0.76rem;color:var(--muted);margin-top:8px;">Участник с ${escapeHtml(author ? author.createdAt : '—')}</div>
+            </div>
+            <div>
+              <div class="post-body">${escapeHtml(post.text)}</div>
+              <div class="post-footer">
+                <span>#${index + 1} • ${escapeHtml(post.createdAt)}</span>
+                ${canDelPost ? `<button class="btn btn-danger btn-sm" onclick="deletePost('${thread.id}', '${post.id}')">Удалить</button>` : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      });
+
+      if (thread.locked) {
+        html += `<div class="empty-state">Эта тема закрыта для новых сообщений.</div>`;
+      } else if (!user) {
+        html += `<div class="empty-state">Войдите или зарегистрируйтесь, чтобы оставить ответ в теме.</div>`;
+      } else if (user.bannedForum) {
+        html += `<div class="empty-state">Ваш аккаунт ограничен на форуме.</div>`;
+      } else {
+        html += `
+          <div style="margin-top:14px;padding-top:14px;border-top:1px solid rgba(124,160,255,0.14);">
+            <div class="field">
+              <label>Ваш ответ</label>
+              <textarea id="replyText" placeholder="Напишите сообщение в тему..."></textarea>
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="addReply('${thread.id}')">Отправить ответ</button>
+          </div>
+        `;
+      }
+
+      html += `</div>`;
+      app.innerHTML = html;
+    }
+
+    function addReply(threadId) {
+      const user = getCurrentUser();
+      if (!user || user.bannedForum) return;
+      const thread = state.threads.find(t => t.id === threadId);
+      if (!thread || thread.locked) return;
+
+      const text = document.getElementById('replyText').value.trim();
+      if (!text) return;
+
+      const now = new Date().toISOString().replace('T', ' ').slice(0, 16);
+      thread.posts.push({
+        id: 'p_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        authorId: user.id,
+        createdAt: now,
+        text
+      });
+
+      saveState();
+      render();
+    }
+
+    function setThreadPrefix(threadId) {
+      if (!canModerate(getCurrentUser())) return;
+      const thread = state.threads.find(t => t.id === threadId);
+      if (!thread) return;
+      thread.prefix = document.getElementById('modPrefixSelect').value;
+      saveState();
+      render();
+    }
+
+    function togglePinThread(threadId) {
+      if (!canModerate(getCurrentUser())) return;
+      const thread = state.threads.find(t => t.id === threadId);
+      if (!thread) return;
+      thread.pinned = !thread.pinned;
+      saveState();
+      render();
+    }
+
+    function toggleLockThread(threadId) {
+      if (!canModerate(getCurrentUser())) return;
+      const thread = state.threads.find(t => t.id === threadId);
+      if (!thread) return;
+      thread.locked = !thread.locked;
+      saveState();
+      render();
+    }
+
+    function deleteThread(threadId) {
+      if (!canModerate(getCurrentUser())) return;
+      const thread = state.threads.find(t => t.id === threadId);
+      const nodeId = thread ? thread.nodeId : null;
+      state.threads = state.threads.filter(t => t.id !== threadId);
+      saveState();
+      if (nodeId) openNode(nodeId);
+      else goHome();
+    }
+
+    function deletePost(threadId, postId) {
+      const user = getCurrentUser();
+      const thread = state.threads.find(t => t.id === threadId);
+      if (!thread) return;
+      const idx = thread.posts.findIndex(p => p.id === postId);
+      if (idx === -1) return;
+      const post = thread.posts[idx];
+      if (!canModerate(user) && !(user && user.id === post.authorId && idx > 0)) return;
+      thread.posts.splice(idx, 1);
+      saveState();
+      render();
+    }
+    function renderProfileView(app) {
+      const target = getUserById(state.view.userId);
+      if (!target) {
+        app.innerHTML = `<div class="panel"><div class="empty-state">Участник не найден.</div></div>`;
+        return;
+      }
+
+      const current = getCurrentUser();
+      const isOwn = current && current.id === target.id;
+      const roleMeta = getRoleMeta(target.role);
+
+      let html = `
+        <div class="panel">
+          <div class="profile-banner" style="${target.coverUrl ? `background-image:url('${escapeHtml(target.coverUrl)}')` : ''}">
+            <div class="profile-banner-overlay">
+              <div>
+                <div style="font-size:1.35rem;font-weight:900;color:${roleMeta ? roleMeta.color : '#fff'};">${escapeHtml(target.nick)}</div>
+                <div style="margin-top:4px;">${renderRoleBadge(target.role)}</div>
+              </div>
+            </div>
+          </div>
+
+          <div style="font-size:0.86rem;color:var(--muted);margin-bottom:10px;">
+            Дата регистрации: <b>${escapeHtml(target.createdAt)}</b>
+            ${target.bannedForum ? ` • <span style="color:#ff9eb0;">Ограничение на форуме</span>` : ''}
+            ${target.bannedChat ? ` • <span style="color:#ff9eb0;">Ограничение в чате</span>` : ''}
+          </div>
+
+          <div style="white-space:pre-wrap;font-size:0.94rem;background:rgba(8,13,32,0.75);padding:12px;border-radius:10px;border:1px solid rgba(124,160,255,0.14);">
+            ${target.bio ? escapeHtml(target.bio) : 'Описание профиля пока не заполнено.'}
+          </div>
+
+          ${isOwn ? `
+            <div style="margin-top:16px;padding-top:14px;border-top:1px solid rgba(124,160,255,0.14);">
+              <h4 style="color:var(--gold-bright);margin-bottom:10px;">Редактировать профиль</h4>
+              <div class="field">
+                <label>Ссылка на изображение обложки (URL)</label>
+                <input id="editCoverUrl" type="text" value="${escapeHtml(target.coverUrl || '')}" placeholder="https://..." />
+              </div>
+              <div class="field">
+                <label>О себе / статус</label>
+                <textarea id="editBio" placeholder="Расскажите о себе...">${escapeHtml(target.bio || '')}</textarea>
+              </div>
+              <button class="btn btn-gold btn-sm" onclick="saveOwnProfile('${target.id}')">Сохранить изменения</button>
+            </div>
+          ` : ''}
+        </div>
+      `;
+
+      app.innerHTML = html;
+    }
+
+    function saveOwnProfile(userId) {
+      const current = getCurrentUser();
+      if (!current || current.id !== userId) return;
+      current.coverUrl = document.getElementById('editCoverUrl').value.trim();
+      current.bio = document.getElementById('editBio').value.trim();
+      saveState();
+      render();
+    }
+
+    function renderMembersView(app) {
+      let html = `
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Участники форума (${state.users.length})</div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Никнейм</th>
+                  <th>Краска / роль</th>
+                  <th>Регистрация</th>
+                  <th>Статус</th>
+                </tr>
+              </thead>
+              <tbody>
+      `;
+
+      state.users.forEach(u => {
+        const statusParts = [];
+        if (u.bannedForum) statusParts.push('Ограничен на форуме');
+        if (u.bannedChat) statusParts.push('Ограничен в чате');
+        if (!statusParts.length) statusParts.push('Активен');
+
+        html += `
+          <tr>
+            <td><span style="font-weight:800;cursor:pointer;color:var(--cyan);" onclick="openProfile('${u.id}')">${escapeHtml(u.nick)}</span></td>
+            <td>${renderRoleBadge(u.role) || '<span style="color:var(--muted);">Участник</span>'}</td>
+            <td>${escapeHtml(u.createdAt)}</td>
+            <td>${escapeHtml(statusParts.join(', '))}</td>
+          </tr>
+        `;
+      });
+
+      html += `</tbody></table></div></div>`;
+      app.innerHTML = html;
+    }
+
+    function renderSearchView(app) {
+      const q = (state.view.searchQuery || '').toLowerCase();
+      const matches = !q ? [] : state.threads.filter(t => {
+        const inTitle = (t.title || '').toLowerCase().includes(q);
+        const inPosts = (t.posts || []).some(p => (p.text || '').toLowerCase().includes(q));
+        return inTitle || inPosts;
+      });
+
+      let html = `
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Результаты поиска: «${escapeHtml(state.view.searchQuery || '')}»</div>
+          </div>
+      `;
+
+      if (!q) {
+        html += `<div class="empty-state">Введите поисковый запрос в строке сверху.</div>`;
+      } else if (!matches.length) {
+        html += `<div class="empty-state">По вашему запросу ничего не найдено.</div>`;
+      } else {
+        matches.forEach(t => {
+          const author = getUserById(t.authorId);
+          html += `
+            <div class="thread-row">
+              <div>
+                ${renderPrefixBadge(t.prefix)}
+                <span class="thread-title" onclick="openThread('${t.id}')">${escapeHtml(t.title)}</span>
+                <div class="thread-meta">Автор: ${escapeHtml(author ? author.nick : 'Участник')} • ${escapeHtml(t.createdAt)}</div>
+              </div>
+              <div class="node-stats">
+                <strong>${Math.max(0, (t.posts || []).length - 1)}</strong>
+                <span>ответов</span>
+              </div>
+              <div class="node-last">
+                <button class="btn btn-sm" onclick="openThread('${t.id}')">Открыть</button>
+              </div>
+            </div>
+          `;
+        });
+      }
+
+      html += `</div>`;
+      app.innerHTML = html;
+    }
+    function switchAcpTab(tab) {
+      state.view.acpTab = tab;
+      render();
+    }
+
+    function renderAcpView(app) {
+      if (!isAcpUnlocked()) {
+        app.innerHTML = `
+          <div class="panel">
+            <div class="empty-state">
+              Доступ в ACP закрыт. Нажмите кнопку <b>ACP</b> и введите код доступа.
+            </div>
+          </div>
+        `;
+        return;
+      }
+
+      const tab = state.view.acpTab || 'structure';
+
+      let html = `
+        <div class="panel">
+          <div class="panel-head">
+            <div class="panel-title">Админ-панель (ACP) — SPARK WORLD 1.21.4</div>
+            <button class="btn btn-sm" onclick="sessionStorage.removeItem(ACP_UNLOCK_KEY); goHome();">Заблокировать ACP</button>
+          </div>
+
+          <div class="acp-tabs">
+            <button class="btn btn-sm ${tab === 'structure' ? 'btn-gold' : ''}" onclick="switchAcpTab('structure')">Категории и разделы</button>
+            <button class="btn btn-sm ${tab === 'users' ? 'btn-gold' : ''}" onclick="switchAcpTab('users')">Пользователи и краски</button>
+            <button class="btn btn-sm ${tab === 'notice' ? 'btn-gold' : ''}" onclick="switchAcpTab('notice')">Объявление и сброс</button>
+          </div>
+      `;
+
+      if (tab === 'structure') {
+        html += `
+          <div style="margin-bottom:18px;padding:12px;border-radius:12px;background:rgba(8,13,32,0.85);border:1px solid var(--border);">
+            <h4 style="color:var(--gold-bright);margin-bottom:8px;">Новая категория</h4>
+            <div class="form-grid">
+              <div class="field">
+                <label>Название категории</label>
+                <input id="newCatTitle" type="text" placeholder="Например: Кланы и союзы" />
+              </div>
+              <div class="field">
+                <label>Подзаголовок</label>
+                <input id="newCatSub" type="text" placeholder="Краткое описание категории" />
+              </div>
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="acpAddCategory()">Добавить категорию</button>
+          </div>
+
+          <div style="margin-bottom:18px;padding:12px;border-radius:12px;background:rgba(8,13,32,0.85);border:1px solid var(--border);">
+            <h4 style="color:var(--gold-bright);margin-bottom:8px;">Новый раздел или подфорум</h4>
+            <div class="form-grid">
+              <div class="field">
+                <label>Категория</label>
+                <select id="newNodeCat">
+                  ${state.categories.map(c => `<option value="${c.id}">${escapeHtml(c.title)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field">
+                <label>Родительский раздел (для подфорума)</label>
+                <select id="newNodeParent">
+                  <option value="">— Основной раздел —</option>
+                  ${state.nodes.filter(n => !n.parentId).map(n => `<option value="${n.id}">${escapeHtml(n.title)}</option>`).join('')}
+                </select>
+              </div>
+              <div class="field">
+                <label>Иконка / эмодзи</label>
+                <input id="newNodeIcon" type="text" value="🌌" />
+              </div>
+              <div class="field">
+                <label>Название раздела</label>
+                <input id="newNodeTitle" type="text" placeholder="Название раздела" />
+              </div>
+            </div>
+            <div class="field">
+              <label>Описание</label>
+              <input id="newNodeDesc" type="text" placeholder="Описание раздела или подфорума" />
+            </div>
+            <button class="btn btn-gold btn-sm" onclick="acpAddNode()">Добавить раздел</button>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Тип</th>
+                  <th>Название</th>
+                  <th>Категория</th>
+                  <th>Действие</th>
+                </tr>
+              </thead>
+              <tbody>
+        `;
+
+        state.nodes.forEach(n => {
+          const cat = state.categories.find(c => c.id === n.categoryId);
+          html += `
+            <tr>
+              <td>${n.parentId ? 'Подфорум' : 'Раздел'}</td>
+              <td>${escapeHtml(n.icon || '🌌')} <b>${escapeHtml(n.title)}</b></td>
+              <td>${escapeHtml(cat ? cat.title : '—')}</td>
+              <td><button class="btn btn-danger btn-sm" onclick="acpDeleteNode('${n.id}')">Удалить</button></td>
+            </tr>
+          `;
+        });
+
+        html += `</tbody></table></div>`;
+      } else if (tab === 'users') {
+        html += `
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Никнейм</th>
+                  <th>Краска / роль</th>
+                  <th>Форум</th>
+                  <th>Чат</th>
+                  <th>Сохранить</th>
+                </tr>
+              </thead>
+              <tbody>
+        `;
+
+        state.users.forEach(u => {
+          html += `
+            <tr>
+              <td><b>${escapeHtml(u.nick)}</b></td>
+              <td>
+                <select id="roleSelect_${u.id}" style="background:#070b1a;border:1px solid var(--border);border-radius:7px;padding:5px 7px;font-size:0.82rem;">
+                  <option value="">Без краски</option>
+                  ${Object.keys(ROLES).map(r => `<option value="${r}" ${u.role === r ? 'selected' : ''}>${r}</option>`).join('')}
+                </select>
+              </td>
+              <td>
+                <input type="checkbox" id="banForum_${u.id}" ${u.bannedForum ? 'checked' : ''} />
+                <label for="banForum_${u.id}" style="font-size:0.8rem;color:var(--muted);">Бан</label>
+              </td>
+              <td>
+                <input type="checkbox" id="banChat_${u.id}" ${u.bannedChat ? 'checked' : ''} />
+                <label for="banChat_${u.id}" style="font-size:0.8rem;color:var(--muted);">Бан</label>
+              </td>
+              <td>
+                <button class="btn btn-gold btn-sm" onclick="acpSaveUser('${u.id}')">Применить</button>
+              </td>
+            </tr>
+          `;
+        });
+
+        html += `</tbody></table></div>`;
+      }
+      } else if (tab === 'notice') {
+        html += `
+          <div class="field">
+            <label>Текст верхнего объявления форума</label>
+            <input id="acpNoticeInput" type="text" value="${escapeHtml(state.notice || '')}" placeholder="Оставьте пустым, чтобы скрыть баннер" />
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;">
+            <button class="btn btn-gold btn-sm" onclick="acpSaveNotice()">Сохранить объявление</button>
+            <button class="btn btn-danger btn-sm" onclick="acpResetAll()">Сбросить данные форума</button>
+          </div>
+        `;
+      }
+
+      html += `</div>`;
+      app.innerHTML = html;
+    }
+
+    function acpAddCategory() {
+      if (!isAcpUnlocked()) return;
+      const title = document.getElementById('newCatTitle').value.trim();
+      const subtitle = document.getElementById('newCatSub').value.trim();
+      if (!title) return;
+
+      state.categories.push({
+        id: 'cat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        title,
+        subtitle
+      });
+      saveState();
+      render();
+    }
+
+    function acpAddNode() {
+      if (!isAcpUnlocked()) return;
+      const categoryId = document.getElementById('newNodeCat').value;
+      const parentId = document.getElementById('newNodeParent').value || null;
+      const icon = document.getElementById('newNodeIcon').value.trim() || '🌌';
+      const title = document.getElementById('newNodeTitle').value.trim();
+      const description = document.getElementById('newNodeDesc').value.trim();
+      if (!categoryId || !title) return;
+
+      state.nodes.push({
+        id: 'node_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        categoryId,
+        parentId,
+        icon,
+        title,
+        description
+      });
+      saveState();
+      render();
+    }
+
+    function acpDeleteNode(nodeId) {
+      if (!isAcpUnlocked()) return;
+      const childIds = state.nodes.filter(n => n.parentId === nodeId).map(n => n.id);
+      const removeIds = [nodeId, ...childIds];
+      state.nodes = state.nodes.filter(n => !removeIds.includes(n.id));
+      state.threads = state.threads.filter(t => !removeIds.includes(t.nodeId));
+      saveState();
+      render();
+    }
+
+    function acpSaveUser(userId) {
+      if (!isAcpUnlocked()) return;
+      const target = getUserById(userId);
+      if (!target) return;
+
+      target.role = document.getElementById('roleSelect_' + userId).value || null;
+      target.bannedForum = document.getElementById('banForum_' + userId).checked;
+      target.bannedChat = document.getElementById('banChat_' + userId).checked;
+
+      saveState();
+      render();
+    }
+
+    function acpSaveNotice() {
+      if (!isAcpUnlocked()) return;
+      state.notice = document.getElementById('acpNoticeInput').value;
+      saveState();
+      render();
+    }
+
+    function acpResetAll() {
+      if (!isAcpUnlocked()) return;
+      if (!confirm('Сбросить все разделы, темы и пользователей к исходному состоянию?')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      sessionStorage.removeItem(ACP_UNLOCK_KEY);
+      state = defaultState();
+      render();
+    }
+
+    function render() {
+      renderHeaderActions();
+      renderNotice();
+      setActiveNav(state.view.mode);
+      renderBreadcrumbs();
+
+      const app = document.getElementById('app');
+      if (state.view.mode === 'node') renderNodeView(app);
+      else if (state.view.mode === 'thread') renderThreadView(app);
+      else if (state.view.mode === 'profile') renderProfileView(app);
+      else if (state.view.mode === 'members') renderMembersView(app);
+      else if (state.view.mode === 'search') renderSearchView(app);
+      else if (state.view.mode === 'acp') renderAcpView(app);
+      else renderHome(app);
+    }
+
+    render();
+  </script>
+</body>
+</html>
