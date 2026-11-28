@@ -2079,7 +2079,33 @@
       else if (state.view.mode === 'acp') renderAcpView(app);
       else renderHome(app);
     }
+    function ensureAuthButtons() {
+      const headerActions = document.getElementById('headerActions');
+      if (!headerActions) return;
 
+      const user = getCurrentUser();
+      if (!user) {
+        headerActions.innerHTML = `
+          <button type="button" class="btn btn-sm" id="btnOpenLogin" onclick="openAuthModal('login')">Вход</button>
+          <button type="button" class="btn btn-gold btn-sm" id="btnOpenRegister" onclick="openAuthModal('register')">Регистрация</button>
+        `;
+      } else {
+        headerActions.innerHTML = `
+          <button type="button" class="btn btn-sm" onclick="openProfile('${user.id}')">Профиль: ${escapeHtml(user.nick)}</button>
+          ${canAccessAcp(user) ? `<button type="button" class="btn btn-acp btn-sm" onclick="openAcpModal()">ACP</button>` : ''}
+          <button type="button" class="btn btn-danger btn-sm" onclick="logout()">Выход</button>
+        `;
+      }
+    }
+
+    const _origRenderHeaderActions = typeof renderHeaderActions === 'function' ? renderHeaderActions : null;
+    renderHeaderActions = function() {
+      if (_origRenderHeaderActions) _origRenderHeaderActions();
+      ensureAuthButtons();
+    };
+
+    ensureAuthButtons();
+          
     render();
   </script>
 </body>
